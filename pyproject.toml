@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meta-platform-engine"
+version = "0.1.0"
+description = "Metadata-driven application platform: runtime objects and fields, formulas, sharing, a query language and triggers"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Jack Mbuyi" }]
+dependencies = [
+    "fastapi>=0.110",
+    "SQLAlchemy>=2.0",
+    "psycopg[binary]>=3.1",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "hypothesis>=6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mpe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
